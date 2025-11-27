@@ -1,0 +1,23 @@
+{% extends "__layout.twig" %}
+{% import "macros.twig" as macros %}
+
+{% block content %}
+<h1>{{ object_title }}</h1>
+
+<div class="mt-3">
+    <ul class="nav nav-pills">
+        <li class="nav-item">
+            {{ macros.btn("Картинка", "/" ~ object_slug ~ "/image", true, "outline-primary") }}
+        </li>
+        <li class="nav-item">
+            {{ macros.btn("Описание", "/" ~ object_slug ~ "/info", true, "outline-primary") }}
+        </li>
+    </ul>
+</div>
+
+<div class="mt-4">
+    {% block objectContent %}
+        <p class="text-muted">Выберите вверху какую информацию хотите посмотреть</p>
+    {% endblock %}
+</div>
+{% endblock %}

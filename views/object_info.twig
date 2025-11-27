@@ -1,0 +1,16 @@
+{% extends "__layout.twig" %}
+{% import "macros.twig" as macros %}
+
+{% block content %}
+<h1>{{ object.title }} - Описание</h1>
+
+<div class="mt-4">
+    <p>{{ object.description }}</p>
+</div>
+
+<div class="mt-3">
+    {{ macros.btn("Общая информация", "/space-object/" ~ object.id, true, "secondary") }}
+    {{ macros.btn("Картинка", "/space-object/" ~ object.id ~ "?show=image", true, "secondary") }}
+    {{ macros.btn("На главную", "/", true, "primary") }}
+</div>
+{% endblock %}

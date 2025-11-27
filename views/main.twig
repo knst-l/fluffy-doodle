@@ -1,0 +1,30 @@
+{% extends "__layout.twig" %}
+{% import "macros.twig" as macros %}
+
+{% block content %}
+<h1>Главная страница</h1>
+
+<div class="row mt-4">
+    {% for object in space_objects %}
+    <div class="col-md-2 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center d-flex flex-column p-2">
+                <!-- Картинка из БД -->
+                <img src="{{ object.image_url }}" class="img-fluid mb-2 flex-grow-0" alt="{{ object.title }}" style="max-height: 120px; object-fit: cover;">
+                
+                <!-- Название как кнопка - ведет на общую страницу объекта -->
+                <div class="mb-2 flex-grow-0">
+                    {{ macros.btn(object.title, "/space-object/" ~ object.id, true, "primary btn-sm") }}
+                </div>
+                
+                <!-- Ссылки Картинка и Описание - генерируем динамически -->
+                <div class="d-flex justify-content-center gap-2 flex-grow-0">
+                    <a href="/space-object/{{ object.id }}?show=image" class="text-primary text-decoration-none small">Картинка</a>
+                    <a href="/space-object/{{ object.id }}?show=info" class="text-primary text-decoration-none small">Описание</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

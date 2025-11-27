@@ -1,0 +1,21 @@
+{% extends "object.twig" %}
+{% import "macros.twig" as macros %}
+
+{% block objectContent %}
+<h3>Описание</h3>
+<p>Туманность Ориона — яркая эмиссионная туманность, видимая невооружённым глазом.</p>
+    
+<div class="mt-3">
+    <h5>Характеристики:</h5>
+    <ul>
+        <li><strong>Расстояние:</strong> 1 344 световых года</li>
+        <li><strong>Размер:</strong> 24 световых года</li>
+        <li><strong>Созвездие:</strong> Орион</li>
+        <li><strong>Тип:</strong> Эмиссионная туманность</li>
+    </ul>
+</div>
+
+<div class="mt-3">
+    {{ macros.btn("Вернуться на главную", "/", true, "secondary") }}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% import "macros.twig" as macros %}
+
+<div class="col-12 mb-4">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3">
+                {{ macros.btn(object.title, object.url, true, "primary") }}
+                <a href="{{ object.image_url }}" class="text-primary text-decoration-none">Картинка</a>
+                <a href="{{ object.info_url }}" class="text-primary text-decoration-none">Описание</a>
+            </div>
+        </div>
+    </div>
+</div>
